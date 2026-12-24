@@ -18,6 +18,19 @@ h1,h2,h3 { line-height:1.08; font-weight:700; }
 .header-track { display:inline-flex; align-items:center; min-height:44px; padding:0 20px; color:var(--white); background:var(--blue); border-radius:999px; box-shadow:0 8px 20px rgba(20,115,230,.32); font-size:14px; font-weight:700; white-space:nowrap; }
 .header-track:hover { background:#005cca; }
 .header-track:focus-visible { outline:2px solid #83b8fa; outline-offset:2px; }
+/* Ventana del seguimiento (solo en la computadora, js/seguimiento.js): debajo del encabezado y a la derecha, sin tapar el boton de WhatsApp */
+.track-window { position:fixed; top:104px; right:max(92px,calc((100vw - 1180px) / 2)); z-index:19; width:400px; max-height:calc(100vh - 124px); display:flex; flex-direction:column; overflow:hidden; background:var(--white); border:1px solid var(--line); border-radius:var(--radius-md); box-shadow:0 24px 60px rgba(5,15,40,.34); animation:mobileMenuIn .22s ease; }
+.track-window-bar { flex:none; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 8px 6px 20px; color:var(--white); background:var(--blue-dark); }
+.track-window-bar h2 { font-size:17px; }
+.track-window-close { width:44px; height:44px; display:grid; place-content:center; padding:0; color:inherit; background:none; border:0; border-radius:50%; cursor:pointer; }
+.track-window-close:hover { background:rgba(255,255,255,.16); }
+.track-window-close:focus-visible { outline:2px solid #83b8fa; outline-offset:-4px; }
+.track-window-body { flex:0 1 auto; min-height:0; display:flex; flex-direction:column; }
+.track-window-body iframe { display:block; visibility:hidden; width:100%; height:0; min-height:0; flex:0 1 auto; border:0; }
+.track-window.is-ready iframe { visibility:visible; }
+.track-window.is-ready .track-window-loading { display:none; }
+.track-window-loading { padding:28px 20px; color:var(--muted); font-size:15px; }
+.track-window-loading a { color:var(--blue); font-weight:700; text-decoration:underline; }
 .mobile-menu { display:none; margin-left:auto; position:relative; }
 .mobile-menu summary { width:44px; height:44px; display:grid; place-content:center; list-style:none; cursor:pointer; background:rgba(255,255,255,.58); border:1px solid rgba(255,255,255,.72); border-radius:50%; box-shadow:0 10px 28px rgba(17,43,74,.1); backdrop-filter:blur(22px) saturate(145%); -webkit-backdrop-filter:blur(22px) saturate(145%); transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .15s ease; }
 .mobile-menu summary::-webkit-details-marker { display:none; }
